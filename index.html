@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>📚 Library Management System</h1>
+
+<div class="tabs">
+    <button onclick="showTab('login')">Login</button>
+    <button onclick="showTab('add')" id="tabAdd" disabled>Add</button>
+    <button onclick="showTab('view')" id="tabView" disabled>View</button>
+    <button onclick="showTab('search')" id="tabSearch" disabled>Search</button>
+    <button onclick="showTab('borrow')" id="tabBorrow" disabled>Borrow</button>
+    <button onclick="showTab('delete')" id="tabDelete" disabled>Delete</button>
+    <button onclick="showTab('stats')" id="tabStats" disabled>Stats</button>
+</div>
+
+<!-- Login -->
+<div id="login" class="tab">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- Add -->
+<div id="add" class="tab hidden">
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <button onclick="addBook()">Add Book</button>
+</div>
+
+<!-- View -->
+<div id="view" class="tab hidden">
+    <button onclick="showBooks()">Refresh</button>
+    <pre id="display"></pre>
+</div>
+
+<!-- Search -->
+<div id="search" class="tab hidden">
+    <input type="text" id="searchTitle" placeholder="Search Title">
+    <button onclick="searchBook()">Search</button>
+</div>
+
+<!-- Borrow -->
+<div id="borrow" class="tab hidden">
+    <input type="text" id="borrowTitle" placeholder="Book Title">
+    <input type="number" id="days" placeholder="Days">
+    <button onclick="borrowBook()">Borrow</button>
+    <button onclick="returnBook()">Return</button>
+</div>
+
+<!-- Delete -->
+<div id="delete" class="tab hidden">
+    <input type="text" id="deleteTitle" placeholder="Book Title">
+    <button onclick="deleteBook()">Delete</button>
+</div>
+
+<!-- Stats -->
+<div id="stats" class="tab hidden">
+    <button onclick="countBooks()">Show Stats</button>
+    <button onclick="listBorrowed()">Borrowed Books</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
